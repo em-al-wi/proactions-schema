@@ -1,5 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/em-al-wi/proactions-schema/main/schema/partial-step.form.schema.json",
   "title": "ProActions AI-Kit Form Schema",
   "description": "Schema for FORM step and form components in ProActions AI-Kit",
   "definitions": {
@@ -155,6 +156,55 @@
         "interactive": {
           "type": "boolean",
           "description": "Interactive mode for diff component"
+        },
+        "diffControls": {
+          "type": "object",
+          "description": "Toolbar controls for interactive diff",
+          "properties": {
+            "position": {
+              "type": "string",
+              "enum": ["top", "bottom"],
+              "description": "Toolbar position"
+            },
+            "zoom": {
+              "type": "boolean",
+              "description": "Show zoom in/out buttons"
+            },
+            "acceptRejectAll": {
+              "type": "boolean",
+              "description": "Show accept all and reject all buttons"
+            },
+            "showStats": {
+              "type": "boolean",
+              "description": "Show result length as source and target values"
+            },
+            "acceptRejectAllEnabled": {
+              "type": "boolean",
+              "description": "Enable or disable accept all / reject all buttons"
+            },
+            "symbols": {
+              "type": "object",
+              "description": "Custom symbols for toolbar controls",
+              "properties": {
+                "zoomIn": {
+                  "type": "string",
+                  "description": "Symbol for zoom in"
+                },
+                "zoomOut": {
+                  "type": "string",
+                  "description": "Symbol for zoom out"
+                },
+                "acceptAll": {
+                  "type": "string",
+                  "description": "Symbol for accept all"
+                },
+                "rejectAll": {
+                  "type": "string",
+                  "description": "Symbol for reject all"
+                }
+              }
+            }
+          }
         }
       }
     },

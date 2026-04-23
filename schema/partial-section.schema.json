@@ -1,5 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/em-al-wi/proactions-schema/main/schema/partial-section.schema.json",
   "title": "ProActions Section Schema",
   "type": "object",
   "description": "A logical section containing grouped actions",
@@ -26,13 +27,13 @@
       "oneOf": [
         {
           "type": "string",
-          "enum": ["all", "report", "story", "dwp", "dashboard"]
+          "enum": ["all", "report", "story", "dwp", "dashboard", "page", "picture", "planner"]
         },
         {
           "type": "array",
           "items": {
             "type": "string",
-            "enum": ["all", "report", "story", "dwp", "dashboard"]
+            "enum": ["all", "report", "story", "dwp", "dashboard", "page", "picture", "planner"]
           }
         }
       ],
@@ -45,6 +46,89 @@
     "icon": {
       "type": "string",
       "description": "Icon html for this section"
+    },
+    "monitor": {
+      "type": "object",
+      "description": "Monitor configuration override for this section",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Enable monitor for this section"
+        },
+        "showProgress": {
+          "type": "boolean",
+          "description": "Show progress bar"
+        },
+        "showStepNames": {
+          "type": "boolean",
+          "description": "Show current step name"
+        },
+        "showElapsedTime": {
+          "type": "boolean",
+          "description": "Show elapsed time"
+        },
+        "enableCancellation": {
+          "type": "boolean",
+          "description": "Allow cancelling this flow"
+        },
+        "confirmCancellation": {
+          "type": "boolean",
+          "description": "Confirm before cancelling"
+        },
+        "renderMarkdown": {
+          "type": "boolean",
+          "description": "Render markdown in feedback messages"
+        },
+        "defaultWidth": {
+          "type": "number",
+          "minimum": 200,
+          "description": "Override default width of the monitor in pixels for this section"
+        },
+        "defaultHeight": {
+          "type": "number",
+          "minimum": 100,
+          "description": "Override default height of the monitor in pixels for this section"
+        }
+      },
+      "additionalProperties": false
+    },
+    "imports": {
+      "oneOf": [
+        {
+          "type": "array",
+          "description": "Reusable block modules imported into the section scope.",
+          "items": {
+            "type": "object",
+            "required": ["from", "as"],
+            "properties": {
+              "from": {
+                "type": "string",
+                "description": "Path to the module file. Supports template resolution."
+              },
+              "as": {
+                "type": "string",
+                "description": "Alias used under imports.<alias> namespace."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "string",
+          "description": "Path to an external imports file using !include directive"
+        }
+      ]
+    },
+    "blocks": {
+      "oneOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/em-al-wi/proactions-schema/main/schema/partial-blocks.schema.json"
+        },
+        {
+          "type": "string",
+          "description": "Path to an external blocks file using !include directive"
+        }
+      ]
     },
     "actions": {
       "type": "array",
